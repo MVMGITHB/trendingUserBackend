@@ -43,10 +43,8 @@ const allowedOrigins = new Set([
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      callback(null, origin || "*"); // allow all origins dynamically
-    },
-    credentials: true, // Allows cookies and session headers
+    origin: "*", // Allow all domains
+    credentials: true, // If you don’t need cookies/auth headers, remove this
   })
 );
 
