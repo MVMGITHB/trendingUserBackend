@@ -22,22 +22,34 @@ const allowedOrigins = new Set([
 ]);
 
 // CORS middleware setup
+// app.use(
+//   cors({
+//     origin: (origin, callback) => {
+//       // If origin is undefined (like Postman or curl), allow it
+      
+//       if (!origin || allowedOrigins.has(origin)) {
+//         callback(null, true);
+//         // console.log("Origin:", origin);
+//       } else {
+//         console.warn("Blocked CORS request from:", origin);
+//         callback(new Error("CORS not allowed for this origin"));
+//       }
+//     },
+//     credentials: true, // Allows cookies and session headers
+//   })
+// );
+
+
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      // If origin is undefined (like Postman or curl), allow it
-      
-      if (!origin || allowedOrigins.has(origin)) {
-        callback(null, true);
-        // console.log("Origin:", origin);
-      } else {
-        console.warn("Blocked CORS request from:", origin);
-        callback(new Error("CORS not allowed for this origin"));
-      }
+      callback(null, origin || "*"); // allow all origins dynamically
     },
     credentials: true, // Allows cookies and session headers
   })
 );
+
 
 // Routes
 app.use("/api/users", userRoutes);
